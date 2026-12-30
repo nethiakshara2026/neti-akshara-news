@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>నేటి అక్షర న్యూస్</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f2f2f2;
+}
+header {
+  background: #b80000;
+  color: white;
+  padding: 18px 12px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+header p {
+  margin: 5px 0 0;
+}
+nav {
+  background: #222;
+  color: white;
+  padding: 12px;
+  text-align: center;
+}
+nav span {
+  margin: 0 8px;
+}
+.breaking {
+  background: #ffe0e0;
+  padding: 12px;
+  color: #b80000;
+  font-weight: bold;
+}
+.container {
+  padding: 12px;
+}
+.heading {
+  background: #b80000;
+  color: white;
+  padding: 10px;
+  font-size: 19px;
+}
+.news {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 7px;
+}
+.news h3 {
+  color: #b80000;
+  margin-top: 0;
+}
+footer {
+  background: #222;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>నేటి అక్షర</h1>
+<p>తెలుగు దినపత్రిక</p>
+</header>
+
+<nav>
+<span>హోమ్</span>
+<span>జిల్లా వార్తలు</span>
+<span>రాజకీయాలు</span>
+</nav>
+
+<div class="breaking">
+బ్రేకింగ్ న్యూస్ : నేటి తాజా వార్తల కోసం నేటి అక్షరను చూడండి
+</div>
+
+<div class="container">
+
+<div class="heading">తాజా వార్తలు</div>
+
+<div class="news">
+<h3>నేటి అక్షర న్యూస్ యాప్‌కు స్వాగతం</h3>
+<p>మీ ప్రాంతంలోని తాజా వార్తలు, రాజకీయ విశేషాలు, ప్రజా సమస్యలు ఇక మీ మొబైల్‌లోనే.</p>
+</div>
+
+<div class="heading">జిల్లా వార్తలు</div>
+
+<div class="news">
+<h3>నెల్లూరు జిల్లా వార్తలు</h3>
+<p>జిల్లాలోని తాజా పరిణామాలు త్వరలో ఇక్కడ ప్రచురించబడతాయి.</p>
+</div>
+
+<div class="heading">వీడియో వార్తలు</div>
+
+<div class="news">
+<h3>నేటి అక్షర వీడియో న్యూస్</h3>
+<p>త్వరలో వీడియో వార్తలు అందుబాటులోకి వస్తాయి.</p>
+</div>
+
+</div>
+
+<footer>
+<p>నేటి అక్షర తెలుగు దినపత్రిక</p>
+<p>ప్రజల గొంతుక - ప్రజల కోసం</p>
+</footer>
+
+</body>
+</html>
