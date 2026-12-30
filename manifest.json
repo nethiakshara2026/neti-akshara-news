@@ -1,0 +1,9 @@
+{
+  "name": "నేటి అక్షర తెలుగు దినపత్రిక",
+  "short_name": "నేటి అక్షర",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b80000"
+}
