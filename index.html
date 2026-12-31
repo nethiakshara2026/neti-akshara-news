@@ -77,27 +77,87 @@ footer{background:#222;color:white;text-align:center;padding:20px}
 <p>ప్రజల గొంతుక - ప్రజల కోసం</p>
 </footer>
 
+
 <script>
-function addNews(){
-let title=document.getElementById("title").value;
-let content=document.getElementById("content").value;
-if(!title || !content){
-alert("వార్త వివరాలు పూర్తిగా రాయండి");
-return;
+const SUPABASE_URL = "https://urliibozkjbwkmhwqtfr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DldVBSBVFDkmdW-61Y0ubQ_U-nr50eT";
+const API = SUPABASE_URL + "/rest/v1/news";
+
+async function loadNews() {
+  try {
+    const response = await fetch(
+      API + "?select=id,title,content,created_at&order=created_at.desc",
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) throw new Error(await response.text());
+
+    const newsList = await response.json();
+    const box = document.getElementById("news");
+    box.innerHTML = "";
+
+    newsList.forEach(item => {
+      const article = document.createElement("div");
+      article.className = "news";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const content = document.createElement("p");
+      content.textContent = item.content;
+
+      article.appendChild(heading);
+      article.appendChild(content);
+      box.appendChild(article);
+    });
+  } catch (error) {
+    console.error(error);
+    alert("వార్తలు లోడ్ కాలేదు");
+  }
 }
-let box=document.createElement("div");
-box.className="news";
-let h=document.createElement("h3");
-h.textContent=title;
-let p=document.createElement("p");
-p.textContent=content;
-box.appendChild(h);
-box.appendChild(p);
-document.getElementById("news").prepend(box);
-document.getElementById("title").value="";
-document.getElementById("content").value="";
+
+async function addNews() {
+  const title = document.getElementById("title").value.trim();
+  const content = document.getElementById("content").value.trim();
+
+  if (!title || !content) {
+    alert("వార్త వివరాలు పూర్తిగా రాయండి");
+    return;
+  }
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({ title, content })
+    });
+
+    if (!response.ok) throw new Error(await response.text());
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    alert("వార్త సేవ్ అయింది!");
+    await loadNews();
+  } catch (error) {
+    console.error(error);
+    alert("వార్త సేవ్ కాలేదు: " + error.message);
+  }
 }
+
+loadNews();
 </script>
+
 
 </body>
 </html>
